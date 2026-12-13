@@ -1,11 +1,13 @@
 package com.example.aliftaufiq_3tib.keranjang
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aliftaufiq_3tib.data.AppDatabase
@@ -43,8 +45,26 @@ class KeranjangFragment : Fragment() {
         binding.rvCart.adapter = adapter
 
         binding.btnClear.setOnClickListener { clearCart() }
+        binding.btnPesan.setOnClickListener { checkout() }
 
         loadCart()
+    }
+
+    private fun checkout() {
+        if (cartItems.isEmpty()) {
+            Toast.makeText(
+                requireContext(),
+                "Keranjang masih kosong",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val total = cartItems.sumOf { it.price * it.quantity }
+        val produk = cartItems.joinToString { "${it.productName} x${it.quantity}" }
+        val intent = Intent(requireContext(), CheckoutActivity::class.java)
+        intent.putExtra("total", total)
+        intent.putExtra("produk", produk)
+        startActivity(intent)
     }
 
     override fun onResume() {
@@ -64,7 +84,9 @@ class KeranjangFragment : Fragment() {
 
     private fun updateSummary() {
         val total = cartItems.sumOf { it.price * it.quantity }
-        binding.tvTotal.text = "Total: ${total.toRupiah()}"
+        val totalQty = cartItems.sumOf { it.quantity }
+        binding.tvItemCount.text = if (totalQty > 0) "Total ($totalQty item)" else "Total Pembayaran"
+        binding.tvTotal.text = total.toRupiah()
         binding.tvEmpty.visibility = if (cartItems.isEmpty()) View.VISIBLE else View.GONE
         binding.rvCart.visibility = if (cartItems.isEmpty()) View.GONE else View.VISIBLE
     }

@@ -28,7 +28,7 @@
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_gravity="center"
-            android:src="@drawable/logoresmi"
+            android:src="@drawable/ic_kerajang"
             app:tint="#7A3013" />
 
     </com.google.android.material.card.MaterialCardView>
@@ -40,8 +40,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:gravity="center"
-        android:text="Tap untuk Melihat Detail!"
-        android:textColor="#1E1E1E"
+        android:text="Cari &amp; Belanja dengan Mudah"
+        android:textColor="#2B2118"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/tvDescription"
@@ -57,8 +57,8 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:text="Ketuk salah satu pesan untuk melihat obrolan lengkapnya. Kamu juga bisa membalas, melakukan custom order, atau bertransaksi langsung dengan pengrajin."
-        android:textColor="#666666"
+        android:text="Gunakan fitur pencarian, lihat detail lengkap dan harga produk, lalu masukkan ke keranjang untuk checkout cepat kapan saja."
+        android:textColor="#6B5C50"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

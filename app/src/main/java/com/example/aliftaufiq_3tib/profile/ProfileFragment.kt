@@ -35,10 +35,7 @@ class ProfileFragment : Fragment() {
 
         val sharedPref = requireActivity()
             .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val user = sharedPref.getString("username", "Pengguna") ?: "Pengguna"
-
-        binding.tvName.text = user
-        binding.tvUsername.text = user
+        loadProfileData()
 
         val menuItems = listOf(
             "Sertifikat Keaslian" to "Cek verifikasi dan lisensi karya perajin lokal",
@@ -55,21 +52,21 @@ class ProfileFragment : Fragment() {
             row.tvMenuTitle.text = title
             row.tvMenuDesc.text = desc
             row.root.setOnClickListener {
-                Toast.makeText(
-                    requireContext(),
-                    "Kamu memilih: $title",
-                    Toast.LENGTH_SHORT
-                ).show()
+                if (title == "Pengaturan Akun") {
+                    startActivity(Intent(requireContext(), EditProfileActivity::class.java))
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "Kamu memilih: $title",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
             binding.menuContainer.addView(row.root)
         }
 
         binding.btnEditProfile.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Fitur edit profil segera hadir",
-                Toast.LENGTH_SHORT
-            ).show()
+            startActivity(Intent(requireContext(), EditProfileActivity::class.java))
         }
 
         binding.btnLogout.setOnClickListener {
@@ -91,6 +88,28 @@ class ProfileFragment : Fragment() {
                 .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
                 .show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) {
+            loadProfileData()
+        }
+    }
+
+    private fun loadProfileData() {
+        val sharedPref = requireActivity()
+            .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val user = sharedPref.getString("username", "Pengguna").orEmpty().ifBlank { "Pengguna" }
+        val email = sharedPref.getString("email", "").orEmpty().ifBlank { "-" }
+        val noHp = sharedPref.getString("no_hp", "").orEmpty().ifBlank { "-" }
+        val alamat = sharedPref.getString("alamat", "").orEmpty().ifBlank { "-" }
+
+        binding.tvName.text = user
+        binding.tvUsername.text = user
+        binding.tvEmail.text = email
+        binding.tvNoHp.text = noHp
+        binding.tvAlamat.text = alamat
     }
 
     override fun onDestroyView() {

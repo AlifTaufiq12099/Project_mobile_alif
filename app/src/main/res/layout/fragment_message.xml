@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#DDD5CA"
+    android:background="#F7F2EC"
     tools:context=".Message.MessageFragment">
 
     <!-- APP BAR LAYOUT & TOOLBAR -->
@@ -12,16 +12,16 @@
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFF8F5"
+        android:background="#EFE6DC"
         app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFF8F5"
+            android:background="#EFE6DC"
             app:title="Pesan &amp; Obrolan"
-            app:titleTextColor="#1E1E1E" />
+            app:titleTextColor="#2B2118" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -29,47 +29,111 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="16dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- SEARCH BAR PESAN -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchCardMessage"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeColor="#E5D9CC"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="Cari obrolan"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#8D6E63" />
+
+                <EditText
+                    android:id="@+id/etSearchMessage"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Cari nama atau isi pesan..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="#2B2118"
+                    android:textColorHint="#9E8E80"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- FILTER MATERIAL CHIPS -->
         <HorizontalScrollView
             android:id="@+id/scrollChips"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
             android:scrollbars="none"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/searchCardMessage">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupFilterPesan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                app:selectionRequired="true"
                 app:singleLine="true"
                 app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipSemuaPesan"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Semua Pesan" />
+                    android:text="Semua Pesan"
+                    android:textColor="#3E2723"
+                    app:checkedIconTint="#7A3013"
+                    app:chipBackgroundColor="#FFFFFF"
+                    app:chipCornerRadius="12dp"
+                    app:chipStrokeColor="#DFD1C3" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipCustomOrder"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Custom Order (2)" />
+                    android:text="Custom Order (2)"
+                    android:textColor="#3E2723"
+                    app:checkedIconTint="#7A3013"
+                    app:chipBackgroundColor="#FFFFFF"
+                    app:chipCornerRadius="12dp"
+                    app:chipStrokeColor="#DFD1C3" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTransaksiAktif"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Transaksi Aktif" />
+                    android:text="Transaksi Aktif"
+                    android:textColor="#3E2723"
+                    app:checkedIconTint="#7A3013"
+                    app:chipBackgroundColor="#FFFFFF"
+                    app:chipCornerRadius="12dp"
+                    app:chipStrokeColor="#DFD1C3" />
 
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
@@ -79,14 +143,31 @@
             android:id="@+id/listMessageItems"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="12dp"
-            android:divider="@null"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
             android:dividerHeight="10dp"
+            android:listSelector="@android:color/transparent"
+            android:paddingBottom="16dp"
+            android:scrollbars="none"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/scrollChips"
-            tools:listitem="@android:layout/simple_list_item_2" />
+            tools:listitem="@layout/item_message" />
+
+        <TextView
+            android:id="@+id/tvEmptyMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tidak ada pesan ditemukan"
+            android:textColor="#7A6A5C"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/scrollChips" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

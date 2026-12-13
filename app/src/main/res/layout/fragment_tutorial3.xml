@@ -28,7 +28,7 @@
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_gravity="center"
-            android:src="@drawable/logoresmi"
+            android:src="@drawable/ic_message"
             app:tint="#7A3013" />
 
     </com.google.android.material.card.MaterialCardView>
@@ -40,8 +40,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:gravity="center"
-        android:text="Mulai Gunakan Sekarang!"
-        android:textColor="#1E1E1E"
+        android:text="Terhubung dengan Pengrajin"
+        android:textColor="#2B2118"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/tvDescription"
@@ -57,8 +57,8 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:text="Jelajahi fitur pesan dan terhubung langsung dengan komunitas maestro kriya. Fitur ini dirancang simpel, cepat, dan mudah dipahami."
-        android:textColor="#666666"
+        android:text="Diskusikan custom order lewat fitur Pesan dan kelola data akunmu di halaman Profil. Akunmu sudah siap, yuk mulai jelajah KriyaKu!"
+        android:textColor="#6B5C50"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

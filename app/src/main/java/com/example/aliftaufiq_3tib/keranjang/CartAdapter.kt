@@ -1,9 +1,11 @@
 package com.example.aliftaufiq_3tib.keranjang
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.aliftaufiq_3tib.R
 import com.example.aliftaufiq_3tib.data.entity.CartEntity
 import com.example.aliftaufiq_3tib.data.toRupiah
 import com.example.aliftaufiq_3tib.databinding.ItemCartBinding
@@ -29,16 +31,36 @@ class CartAdapter(
         val item = items[position]
         with(holder.binding) {
             tvName.text = item.productName
-            tvPrice.text = item.price.toRupiah()
+            tvPrice.text = "${item.price.toRupiah()} / pcs"
             tvQty.text = item.quantity.toString()
             tvSubtotal.text = (item.price * item.quantity).toRupiah()
+
             Glide.with(holder.itemView.context)
                 .load(item.imageUrl)
+                .placeholder(R.drawable.tasanyam)
+                .error(R.drawable.tasanyam)
+                .centerCrop()
                 .into(imgProduct)
-            btnPlus.setOnClickListener { onPlus(item) }
-            btnMinus.setOnClickListener { onMinus(item) }
-            btnDelete.setOnClickListener { onDelete(item) }
+
+            btnPlus.setOnClickListener {
+                bounce(it)
+                onPlus(item)
+            }
+            btnMinus.setOnClickListener {
+                bounce(it)
+                onMinus(item)
+            }
+            btnDelete.setOnClickListener {
+                bounce(it)
+                onDelete(item)
+            }
         }
+    }
+
+    private fun bounce(view: View) {
+        view.animate().scaleX(0.88f).scaleY(0.88f).setDuration(70).withEndAction {
+            view.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+        }.start()
     }
 
     override fun getItemCount(): Int = items.size

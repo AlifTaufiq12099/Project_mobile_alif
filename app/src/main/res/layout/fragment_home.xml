@@ -5,48 +5,95 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#DFD7CC"
-    tools:context=".MainActivity">
+    android:background="#F7F2EC"
+    tools:context=".Home.HomeFragment">
 
-    <!-- HEADER & SEARCH BAR -->
-    <TextView
-        android:id="@+id/textView3"
+    <!-- HEADER & SEARCH -->
+    <LinearLayout
+        android:id="@+id/headerContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="16dp"
-        android:text="Selamat Datang di Jelajah Nusantara"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:background="#EFE6DC"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <com.google.android.material.search.SearchBar
-        android:id="@+id/search_bar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="16dp"
-        android:hint="Cari ekonomi kreatif"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView3" />
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selamat Datang di Kriyaku"
+            android:textColor="#2B2118"
+            android:textSize="21sp"
+            android:textStyle="bold" />
 
-    <!-- BOTTOM BAR / FOOTER -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/materialCardView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:cardBackgroundColor="#FAFDFD"
-        app:cardElevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="#FFFFFF"
-        app:strokeWidth="3dp" />
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Temukan kerajinan tangan Nusantara terbaik"
+            android:textColor="#7A6A5C"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchCard"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:strokeColor="#E5D9CC"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="Ikon cari"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#8D6E63" />
+
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Cari produk kerajinan..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="#2B2118"
+                    android:textColorHint="#9E8E80"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnClearSearch"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="✕"
+                    android:textColor="#8D6E63"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
     <!-- AREA SCROLLABLE -->
     <androidx.core.widget.NestedScrollView
@@ -55,100 +102,256 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@id/materialCardView"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/search_bar">
+        app:layout_constraintTop_toBottomOf="@id/headerContainer">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp">
+
+            <!-- SECTION: KATEGORI -->
+            <TextView
+                android:id="@+id/tvTitleKategori"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:text="Kategori Kriya"
+                android:textColor="#2B2118"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <androidx.gridlayout.widget.GridLayout
                 android:id="@+id/gridMenu"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="12dp"
                 app:columnCount="3"
-                app:useDefaultMargins="true"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:useDefaultMargins="true">
 
-                <!-- ID btnlihat TETAP ADA SUPAYA KOTLIN TIDAK ERROR -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnlihat"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Batik &amp; Tenun"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUkiran"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Ukiran Kayu"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAnyaman"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Anyaman"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnKeramik"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Keramik"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPerhiasan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Perhiasan"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLainnya"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="46dp"
+                    android:ellipsize="end"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Lainnya"
+                    android:textColor="#3E2723"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
                     app:cornerRadius="12dp"
                     app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
+                    app:layout_gravity="fill_horizontal"
+                    app:strokeColor="#E5D9CC"
+                    app:strokeWidth="1dp" />
 
             </androidx.gridlayout.widget.GridLayout>
 
-            <!-- CARD 3 (LAMAN WEB) -->
+            <!-- SECTION: PRODUK POPULER / TERLARIS -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:id="@+id/tvTitlePopuler"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Produk Terlaris"
+                    android:textColor="#2B2118"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toStartOf="@id/btnLihatSemua"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvSubtitlePopuler"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Paling banyak diminati pembeli"
+                    android:textColor="#7A6A5C"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toStartOf="@id/btnLihatSemua"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvTitlePopuler" />
+
+                <TextView
+                    android:id="@+id/btnLihatSemua"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="6dp"
+                    android:paddingStart="8dp"
+                    android:text="Lihat Semua"
+                    android:textColor="#7A3E1D"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="120dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvProdukPopuler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="4dp"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_produk_populer" />
+
+                <ProgressBar
+                    android:id="@+id/progressPopuler"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="#7A3E1D"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvEmptyPopuler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="16dp"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:text="Belum ada produk populer"
+                    android:textColor="#7A6A5C"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- BANNER LAMAN WEB -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardRekomendasi3"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="18dp"
+                app:cardBackgroundColor="#4E342E"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/gridMenu">
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -157,21 +360,42 @@
 
                     <TextView
                         android:id="@+id/txtRekomendasi3"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Lihat Detail laman web kami"
-                        android:textColor="#000000"
-                        android:textSize="16sp"
+                        android:layout_marginEnd="12dp"
+                        android:text="Jelajahi Laman Web Kami"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
                         android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/btnlihatweb"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <Button
+                    <TextView
+                        android:id="@+id/txtSubRekomendasi3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="Lihat profil pengrajin dan koleksi lengkap Kriyaku"
+                        android:textColor="#E6D5C3"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/btnlihatweb"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/txtRekomendasi3" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnlihatweb"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="40dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="Lihat"
+                        android:textColor="#3E2723"
+                        android:textSize="12sp"
+                        app:backgroundTint="#F5E6D3"
+                        app:cornerRadius="12dp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -183,43 +407,37 @@
             <!-- SECTION: PENGRAJIN POPULER -->
             <TextView
                 android:id="@+id/tvTitlePengrajin"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="20dp"
                 android:text="Pengrajin Populer"
-                android:textColor="#000000"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardRekomendasi3" />
+                android:textColor="#2B2118"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
             <!-- CARD PENGRAJIN -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardPengrajin1"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="10dp"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvTitlePengrajin">
+                app:strokeColor="#EAE0D5"
+                app:strokeWidth="1dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="12dp">
+                    android:padding="14dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/imgPengrajin1"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
                         android:scaleType="centerCrop"
                         android:src="@drawable/pakmade"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -229,32 +447,47 @@
 
                     <TextView
                         android:id="@+id/tvNamaPengrajin"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
                         android:text="Pak Made Sukarta"
-                        android:textColor="#000000"
-                        android:textSize="16sp"
+                        android:textColor="#2B2118"
+                        android:textSize="15sp"
                         android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/btnKunjungi"
                         app:layout_constraintStart_toEndOf="@id/imgPengrajin1"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="@id/imgPengrajin1" />
 
                     <TextView
                         android:id="@+id/tvDetailPengrajin"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
                         android:text="Ubud, Bali • Ukiran Kayu"
+                        android:textColor="#7A6A5C"
                         android:textSize="12sp"
+                        app:layout_constraintEnd_toStartOf="@id/btnKunjungi"
                         app:layout_constraintStart_toEndOf="@id/imgPengrajin1"
                         app:layout_constraintTop_toBottomOf="@id/tvNamaPengrajin" />
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnKunjungi"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kunjungi ->"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Kunjungi →"
+                        android:textColor="#7A3E1D"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -262,7 +495,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
