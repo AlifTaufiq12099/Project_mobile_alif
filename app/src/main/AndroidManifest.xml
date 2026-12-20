@@ -80,6 +80,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".keranjang.PesananSayaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -89,6 +93,14 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Home.ProdukDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Home.pengrajin.PengrajinDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Home.KategoriProdukActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

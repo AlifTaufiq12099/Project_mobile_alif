@@ -1,99 +1,22 @@
 package com.example.aliftaufiq_3tib.Home.anyaman
 
-import android.os.Bundle
-import androidx.core.widget.doAfterTextChanged
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.GridLayoutManager
-import com.example.aliftaufiq_3tib.Home.ProdukDetailActivity
-import com.example.aliftaufiq_3tib.data.api.RetrofitClient
 import com.example.aliftaufiq_3tib.data.model.Produk
-import com.example.aliftaufiq_3tib.databinding.FragmentAnyTunggalBinding
-import kotlinx.coroutines.launch
 
-class AnyTunggalFragment : Fragment() {
+class AnyTunggalFragment : BaseAnyamanTabFragment() {
 
-    private var _binding: FragmentAnyTunggalBinding? = null
-    private val binding get() = _binding!!
-    private lateinit var adapter: ProdukAdapter
-    private var allProduk: List<Produk> = emptyList()
+    override val tabTitle: String = "Anyaman Tunggal"
+    override val tabDescription: String =
+        "Koleksi teknik anyaman tunggal & motif klasik pilihan pengrajin Nusantara."
+    override val emptyMessage: String =
+        "Belum ada produk Anyaman Tunggal di katalog."
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentAnyTunggalBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        adapter = ProdukAdapter { selectedItem ->
-            startActivity(ProdukDetailActivity.createIntent(requireContext(), selectedItem))
+    override fun filterForTab(allProduk: List<Produk>): List<Produk> {
+        val specificKeywords = listOf("tunggal", "klasik", "eksklusif", "limited")
+        val matched = allProduk.filter { item ->
+            val combined = "${item.kategori.orEmpty()} ${item.nama} ${item.deskripsi.orEmpty()}".lowercase()
+            specificKeywords.any { combined.contains(it) }
         }
-        binding.rvProducts.apply {
-            layoutManager = GridLayoutManager(requireContext(), 2)
-            adapter = this@AnyTunggalFragment.adapter
-        }
-        binding.etSearchProduk.doAfterTextChanged { text ->
-            filterProduk(text?.toString().orEmpty())
-        }
-        loadProduk()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (_binding != null) loadProduk()
-    }
-
-    private fun loadProduk() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val produk = RetrofitClient.service.getProduk(RetrofitClient.API_KEY)
-                if (_binding == null) return@launch
-                allProduk = produk
-                filterProduk(binding.etSearchProduk.text?.toString().orEmpty())
-            } catch (e: Exception) {
-                if (_binding != null) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Gagal memuat produk",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-        }
-    }
-
-    private fun filterProduk(query: String) {
-        if (_binding == null) return
-        val q = query.trim().lowercase()
-        val filtered = if (q.isEmpty()) {
-            allProduk
-        } else {
-            allProduk.filter { item ->
-                item.nama.lowercase().contains(q) ||
-                    item.kategori.orEmpty().lowercase().contains(q) ||
-                    item.pengrajin.orEmpty().lowercase().contains(q) ||
-                    item.deskripsi.orEmpty().lowercase().contains(q)
-            }
-        }
-        adapter.updateData(filtered)
-        binding.tvEmptySearch.visibility = if (filtered.isEmpty() && q.isNotEmpty()) {
-            View.VISIBLE
-        } else {
-            View.GONE
-        }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        binding.rvProducts.adapter = null
-        _binding = null
+        // Fallback tampilkan semua produk anyaman jika belum ada yang ditandai khusus "Tunggal"
+        return matched.ifEmpty { allProduk }
     }
 }

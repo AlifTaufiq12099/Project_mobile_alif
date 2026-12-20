@@ -13,6 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aliftaufiq_3tib.Home.Pertemuan5.WebViewActivity
 import com.example.aliftaufiq_3tib.Home.anyaman.AnyamanActivity
+import com.example.aliftaufiq_3tib.Home.pengrajin.PengrajinAdapter
+import com.example.aliftaufiq_3tib.Home.pengrajin.PengrajinDetailActivity
+import com.example.aliftaufiq_3tib.Home.pengrajin.PengrajinRepository
 import com.example.aliftaufiq_3tib.activity_detail
 import com.example.aliftaufiq_3tib.data.AppDatabase
 import com.example.aliftaufiq_3tib.data.api.RetrofitClient
@@ -43,9 +46,20 @@ class HomeFragment : Fragment() {
 
         updateGreeting()
         setupPopularRecyclerView()
+        setupPengrajinRecyclerView()
         setupListeners()
         playHomeEntranceAnimations()
         loadPopularProduk()
+    }
+
+    private fun setupPengrajinRecyclerView() {
+        val pengrajinAdapter = PengrajinAdapter(PengrajinRepository.listPengrajin) { pengrajin ->
+            startActivity(PengrajinDetailActivity.createIntent(requireContext(), pengrajin.id))
+        }
+        binding.rvPengrajinPopuler.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = pengrajinAdapter
+        }
     }
 
     private fun playHomeEntranceAnimations() {
@@ -53,7 +67,7 @@ class HomeFragment : Fragment() {
             binding.headerContainer,
             binding.gridMenu,
             binding.cardRekomendasi3,
-            binding.cardPengrajin1
+            binding.rvPengrajinPopuler
         )
         views.forEachIndexed { index, v ->
             v.alpha = 0f
@@ -98,23 +112,65 @@ class HomeFragment : Fragment() {
 
     private fun setupListeners() {
         binding.btnlihat.setOnClickListener {
-            startActivity(Intent(requireContext(), activity_detail::class.java))
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_BATIK_TENUN
+                )
+            )
+        }
+
+        binding.btnUkiran.setOnClickListener {
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_UKIRAN_KAYU
+                )
+            )
         }
 
         binding.btnAnyaman.setOnClickListener {
             startActivity(Intent(requireContext(), AnyamanActivity::class.java))
         }
 
+        binding.btnKeramik.setOnClickListener {
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_KERAMIK
+                )
+            )
+        }
+
+        binding.btnPerhiasan.setOnClickListener {
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_PERHIASAN
+                )
+            )
+        }
+
+        binding.btnLainnya.setOnClickListener {
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_LAINNYA
+                )
+            )
+        }
+
         binding.btnLihatSemua.setOnClickListener {
-            startActivity(Intent(requireContext(), AnyamanActivity::class.java))
+            startActivity(
+                KategoriProdukActivity.createIntent(
+                    requireContext(),
+                    KategoriProdukActivity.KATEGORI_LAINNYA
+                )
+            )
         }
 
         binding.btnlihatweb.setOnClickListener {
             startActivity(Intent(requireContext(), WebViewActivity::class.java))
-        }
-
-        binding.btnKunjungi.setOnClickListener {
-            startActivity(Intent(requireContext(), AnyamanActivity::class.java))
         }
 
         binding.tvEmptyPopuler.setOnClickListener {
@@ -269,6 +325,7 @@ class HomeFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         binding.rvProdukPopuler.adapter = null
+        binding.rvPengrajinPopuler.adapter = null
         _binding = null
     }
 }

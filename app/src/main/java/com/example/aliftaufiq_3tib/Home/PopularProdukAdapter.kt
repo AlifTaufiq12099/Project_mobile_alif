@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.aliftaufiq_3tib.R
+import com.example.aliftaufiq_3tib.data.ProdukImageResolver
 import com.example.aliftaufiq_3tib.data.model.Produk
 import com.example.aliftaufiq_3tib.data.toRupiah
 import com.example.aliftaufiq_3tib.databinding.ItemProdukPopulerBinding
@@ -45,9 +46,9 @@ class PopularProdukAdapter(
             }
 
             Glide.with(holder.itemView.context)
-                .load(item.gambarUrl)
-                .placeholder(R.drawable.tasanyam)
-                .error(R.drawable.tasanyam)
+                .load(ProdukImageResolver.resolve(item.nama, item.kategori, item.gambarUrl))
+                .placeholder(R.drawable.prod_tas_rotan)
+                .error(R.drawable.prod_tas_rotan)
                 .centerCrop()
                 .into(imgProduk)
 

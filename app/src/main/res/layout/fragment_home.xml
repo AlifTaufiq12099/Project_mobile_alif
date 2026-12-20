@@ -404,7 +404,7 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- SECTION: PENGRAJIN POPULER -->
+            <!-- SECTION: PENGRAJIN POPULER (10 PENGRAJIN) -->
             <TextView
                 android:id="@+id/tvTitlePengrajin"
                 android:layout_width="match_parent"
@@ -416,84 +416,24 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
-            <!-- CARD PENGRAJIN -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPengrajin1"
+            <TextView
+                android:id="@+id/tvSubPengrajin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:text="10 maestro kriya pilihan dari berbagai daerah Nusantara"
+                android:textColor="#7A6A5C"
+                android:textSize="12sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPengrajinPopuler"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="10dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeColor="#EAE0D5"
-                app:strokeWidth="1dp">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="14dp">
-
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:id="@+id/imgPengrajin1"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/pakmade"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
-
-                    <TextView
-                        android:id="@+id/tvNamaPengrajin"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="8dp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="Pak Made Sukarta"
-                        android:textColor="#2B2118"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/btnKunjungi"
-                        app:layout_constraintStart_toEndOf="@id/imgPengrajin1"
-                        app:layout_constraintTop_toTopOf="@id/imgPengrajin1" />
-
-                    <TextView
-                        android:id="@+id/tvDetailPengrajin"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="Ubud, Bali • Ukiran Kayu"
-                        android:textColor="#7A6A5C"
-                        android:textSize="12sp"
-                        app:layout_constraintEnd_toStartOf="@id/btnKunjungi"
-                        app:layout_constraintStart_toEndOf="@id/imgPengrajin1"
-                        app:layout_constraintTop_toBottomOf="@id/tvNamaPengrajin" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnKunjungi"
-                        style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="10dp"
-                        android:text="Kunjungi →"
-                        android:textColor="#7A3E1D"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_pengrajin" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

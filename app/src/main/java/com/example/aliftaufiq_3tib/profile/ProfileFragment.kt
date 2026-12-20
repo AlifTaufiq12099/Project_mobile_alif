@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.aliftaufiq_3tib.LoginActivity
 import com.example.aliftaufiq_3tib.databinding.FragmentProfileBinding
 import com.example.aliftaufiq_3tib.databinding.ItemProfileMenuBinding
+import com.example.aliftaufiq_3tib.keranjang.PesananSayaActivity
 
 class ProfileFragment : Fragment() {
 
@@ -38,6 +39,7 @@ class ProfileFragment : Fragment() {
         loadProfileData()
 
         val menuItems = listOf(
+            "Pesanan Saya" to "Lihat riwayat dan status pesanan kerajinanmu",
             "Sertifikat Keaslian" to "Cek verifikasi dan lisensi karya perajin lokal",
             "Ajukan Custom Order" to "Pesan kerajinan khusus sesuai keinginanmu",
             "Daftar Jadi Perajin" to "Bergabung dan jual karya kriyamu di KriyaKu",
@@ -52,10 +54,10 @@ class ProfileFragment : Fragment() {
             row.tvMenuTitle.text = title
             row.tvMenuDesc.text = desc
             row.root.setOnClickListener {
-                if (title == "Pengaturan Akun") {
-                    startActivity(Intent(requireContext(), EditProfileActivity::class.java))
-                } else {
-                    Toast.makeText(
+                when (title) {
+                    "Pesanan Saya" -> startActivity(Intent(requireContext(), PesananSayaActivity::class.java))
+                    "Pengaturan Akun" -> startActivity(Intent(requireContext(), EditProfileActivity::class.java))
+                    else -> Toast.makeText(
                         requireContext(),
                         "Kamu memilih: $title",
                         Toast.LENGTH_SHORT

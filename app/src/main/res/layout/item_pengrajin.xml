@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#EAE0D5"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="13dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPengrajin"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="#F3ECE3"
+            android:contentDescription="Foto pengrajin"
+            android:scaleType="centerCrop"
+            android:src="@drawable/pakmade"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+            app:strokeColor="#E8DDD3"
+            app:strokeWidth="1.5dp" />
+
+        <TextView
+            android:id="@+id/tvNamaPengrajin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Pak Made Sukarta"
+            android:textColor="#2B2118"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvKunjungi"
+            app:layout_constraintStart_toEndOf="@id/imgPengrajin"
+            app:layout_constraintTop_toTopOf="@id/imgPengrajin" />
+
+        <TextView
+            android:id="@+id/tvDetailPengrajin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Ubud, Bali • Ukiran Kayu"
+            android:textColor="#7A6A5C"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@id/tvKunjungi"
+            app:layout_constraintStart_toEndOf="@id/imgPengrajin"
+            app:layout_constraintTop_toBottomOf="@id/tvNamaPengrajin" />
+
+        <TextView
+            android:id="@+id/tvRatingPengrajin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:text="★ 4.9 • 3 produk unggulan"
+            android:textColor="#9A5B25"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvKunjungi"
+            app:layout_constraintStart_toEndOf="@id/imgPengrajin"
+            app:layout_constraintTop_toBottomOf="@id/tvDetailPengrajin" />
+
+        <TextView
+            android:id="@+id/tvKunjungi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#FDF1EB"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="Kunjungi →"
+            android:textColor="#7A3013"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

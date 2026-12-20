@@ -1,5 +1,6 @@
 package com.example.aliftaufiq_3tib.keranjang
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
@@ -92,6 +93,7 @@ class CheckoutActivity : AppCompatActivity() {
                             "Pesanan berhasil dikirim",
                             Toast.LENGTH_SHORT
                         ).show()
+                        startActivity(Intent(this@CheckoutActivity, PesananSayaActivity::class.java))
                         finish()
                     } else {
                         binding.btnKirim.isEnabled = true

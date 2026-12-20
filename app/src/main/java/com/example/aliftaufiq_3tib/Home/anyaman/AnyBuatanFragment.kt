@@ -1,21 +1,20 @@
 package com.example.aliftaufiq_3tib.Home.anyaman
 
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import com.example.aliftaufiq_3tib.R
+import com.example.aliftaufiq_3tib.data.model.Produk
 
+class AnyBuatanFragment : BaseAnyamanTabFragment() {
 
-class AnyBuatanFragment : Fragment() {
+    override val tabTitle: String = "Anyaman Buatan"
+    override val tabDescription: String =
+        "Anyaman berbahan sintetis, tali kur, & daur ulang yang awet dan tahan air."
+    override val emptyMessage: String =
+        "Belum ada produk Anyaman Buatan. Tambahkan produk berkategori \"Anyaman Buatan\" di Supabase."
 
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_any_buatan, container, false)
+    override fun filterForTab(allProduk: List<Produk>): List<Produk> {
+        val syntheticKeywords = listOf("buatan", "sintetis", "plastik", "tali", "daur ulang")
+        return allProduk.filter { item ->
+            val combined = "${item.kategori.orEmpty()} ${item.nama} ${item.deskripsi.orEmpty()}".lowercase()
+            syntheticKeywords.any { combined.contains(it) }
+        }
     }
 }

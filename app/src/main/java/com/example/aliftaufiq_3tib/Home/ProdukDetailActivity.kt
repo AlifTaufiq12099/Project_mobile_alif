@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.aliftaufiq_3tib.R
 import com.example.aliftaufiq_3tib.data.AppDatabase
+import com.example.aliftaufiq_3tib.data.ProdukImageResolver
 import com.example.aliftaufiq_3tib.data.entity.CartEntity
 import com.example.aliftaufiq_3tib.data.model.Produk
 import com.example.aliftaufiq_3tib.data.toRupiah
@@ -65,9 +66,9 @@ class ProdukDetailActivity : AppCompatActivity() {
         binding.tvDeskripsiDetail.text = deskripsi
 
         Glide.with(this)
-            .load(gambarUrl)
-            .placeholder(R.drawable.tasanyam)
-            .error(R.drawable.tasanyam)
+            .load(ProdukImageResolver.resolve(nama, kategori, gambarUrl))
+            .placeholder(R.drawable.prod_tas_rotan)
+            .error(R.drawable.prod_tas_rotan)
             .centerCrop()
             .into(binding.imgProdukDetail)
 

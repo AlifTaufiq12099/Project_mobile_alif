@@ -14,7 +14,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:title="Keranjang Belanja"
-        app:titleTextColor="#2B2118" />
+        app:titleTextColor="#2B2118">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPesananSaya"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="8dp"
+            android:text="Pesanan Saya"
+            android:textColor="#7A3013"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </androidx.appcompat.widget.Toolbar>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCart"

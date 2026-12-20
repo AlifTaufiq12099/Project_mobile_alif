@@ -5,33 +5,45 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F7F2EC"
     tools:context=".Home.anyaman.AnyamanActivity">
-
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="#DDD5CA"
+        android:background="#EFE6DC"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:subtitleTextColor="#000000"
-        app:titleTextColor="#000000"
-        app:layout_scrollFlags="scroll|enterAlways" />
+        app:subtitleTextColor="#7A6A5C"
+        app:titleTextColor="#2B2118" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab_layout"
         android:layout_width="0dp"
-        app:tabSelectedTextColor="#07FF5A"
-        app:tabIconTint="@android:color/black"
-        app:tabIndicatorColor="#FF0000"
-        app:tabIndicatorHeight="5dp"
-        app:tabRippleColor="#3F51B5"
         android:layout_height="wrap_content"
+        android:background="#FFFFFF"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:tabIconTint="#7A3013"
+        app:tabIndicatorColor="#7A3013"
+        app:tabIndicatorFullWidth="false"
+        app:tabIndicatorHeight="3dp"
+        app:tabInlineLabel="true"
+        app:tabRippleColor="#267A3013"
+        app:tabSelectedTextColor="#7A3013"
+        app:tabTextColor="#8D6E63" />
+
+    <View
+        android:id="@+id/tabDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#EAE0D5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tab_layout" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager"
@@ -40,5 +52,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tab_layout" />
+        app:layout_constraintTop_toBottomOf="@id/tabDivider" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

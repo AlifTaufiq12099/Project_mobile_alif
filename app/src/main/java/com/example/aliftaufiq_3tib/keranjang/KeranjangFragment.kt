@@ -46,6 +46,9 @@ class KeranjangFragment : Fragment() {
 
         binding.btnClear.setOnClickListener { clearCart() }
         binding.btnPesan.setOnClickListener { checkout() }
+        binding.btnPesananSaya.setOnClickListener {
+            startActivity(Intent(requireContext(), PesananSayaActivity::class.java))
+        }
 
         loadCart()
     }
